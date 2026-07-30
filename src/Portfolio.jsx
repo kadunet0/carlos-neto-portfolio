@@ -531,9 +531,19 @@ export default function Portfolio() {
           display: grid; grid-template-columns: 1.3fr .9fr; gap: 60px; align-items: start;
         }
         @media (max-width: 900px) { .about-grid { grid-template-columns: 1fr; gap: 36px; } }
+        .about-text {
+          text-align: justify;
+          line-height: 1.6;
+        }
         .about-text p {
-          font-size: 15.5px; line-height: inherit; opacity: .8; margin-bottom: 16px; max-width: 560px;
-          text-align: inherit;
+          font-size: 15.5px;
+          line-height: 1.6;
+          opacity: .8;
+          margin-bottom: 16px;
+          max-width: 560px;
+          text-align: justify;
+          text-justify: inter-word;
+          hyphens: auto;
         }
         .about-text strong { color: var(--coral); font-weight: 700; opacity: 1; }
         .about-tags { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 24px; }
