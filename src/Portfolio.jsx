@@ -234,7 +234,7 @@ function Particles() {
         if (d.y < 0 || d.y > canvas.height) d.vy *= -1;
         ctx.beginPath();
         ctx.arc(d.x, d.y, d.r, 0, Math.PI * 2);
-        ctx.fillStyle = `rgba(201,243,29,${d.a})`;
+        ctx.fillStyle = `rgba(192,38,255,${d.a})`;
         ctx.fill();
       }
       raf = requestAnimationFrame(draw);
@@ -274,22 +274,24 @@ export default function Portfolio() {
         @import url('https://fonts.googleapis.com/css2?family=Anton&family=JetBrains+Mono:wght@400;500;600;700&display=swap');
 
         :root {
-          --cream: #f7f7f5;
-          --ink: #101010;
-          --lime: #c9f31d;
-          --coral: #0f9d55;
-          --panel: #0c0c0c;
-          --line: rgba(244, 240, 230, 0.14);
-          --bg: #121210;
-          --bg-rgb: 18, 18, 16;
-          --text: #f2f0e8;
+          --cream: #f4ecff;
+          --ink: #0c0614;
+          --lime: #c026ff;
+          --coral: #e879f9;
+          --neon-rgb: 192, 38, 255;
+          --violet-rgb: 124, 58, 237;
+          --panel: #100818;
+          --line: rgba(232, 200, 255, 0.16);
+          --bg: #09060f;
+          --bg-rgb: 9, 6, 15;
+          --text: #f2eaff;
         }
         [data-theme="light"] {
           --bg: var(--cream);
-          --bg-rgb: 247, 247, 245;
+          --bg-rgb: 244, 236, 255;
           --text: var(--ink);
-          --line: rgba(16, 16, 16, 0.14);
-          --panel: #1a1a18;
+          --line: rgba(12, 6, 20, 0.14);
+          --panel: #1a1028;
         }
 
         * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -310,15 +312,15 @@ export default function Portfolio() {
           line-height: 0.97;
           font-weight: 400;
         }
-        ::selection { background: var(--lime); color: var(--ink); }
+        ::selection { background: var(--lime); color: #fff; }
         #projects ::selection, #stack ::selection, #contact ::selection {
-          background: var(--ink); color: var(--lime);
+          background: var(--ink); color: var(--coral);
         }
 
         .scroll-progress {
           position: fixed; top: 0; left: 0; height: 3px; width: 0%;
           background: var(--lime);
-          box-shadow: 0 0 8px rgba(201,243,29,.6);
+          box-shadow: 0 0 10px rgba(var(--neon-rgb),.75), 0 0 20px rgba(var(--neon-rgb),.35);
           z-index: 1001;
         }
         .particles {
@@ -346,12 +348,13 @@ export default function Portfolio() {
           font-size: 18px;
           letter-spacing: -0.5px;
           background: var(--lime);
-          color: var(--ink);
+          color: #fff;
           padding: 6px 12px;
           text-decoration: none;
           white-space: nowrap;
           cursor: pointer;
           border: none;
+          box-shadow: 0 0 16px rgba(var(--neon-rgb),.45);
         }
         .navlinks {
           display: flex; align-items: center; gap: 28px;
@@ -381,12 +384,12 @@ export default function Portfolio() {
         }
         .status-badge .dot {
           width: 7px; height: 7px; border-radius: 50%;
-          background: var(--lime); box-shadow: 0 0 6px var(--lime);
+          background: var(--lime); box-shadow: 0 0 8px var(--lime);
           animation: pulse 2s ease infinite;
         }
         @keyframes pulse {
-          0%, 100% { box-shadow: 0 0 6px var(--lime); }
-          50% { box-shadow: 0 0 12px var(--lime), 0 0 20px rgba(201,243,29,.4); }
+          0%, 100% { box-shadow: 0 0 8px var(--lime); }
+          50% { box-shadow: 0 0 14px var(--lime), 0 0 28px rgba(var(--neon-rgb),.5); }
         }
         .nav-toggle {
           display: none; flex-direction: column; justify-content: center; gap: 5px;
@@ -420,9 +423,9 @@ export default function Portfolio() {
         .hero::before {
           content: ''; position: absolute; inset: -40px; z-index: -1;
           background:
-            radial-gradient(circle at 18% 28%, rgba(201,243,29,.22), transparent 52%),
-            radial-gradient(circle at 82% 74%, rgba(15,157,85,.16), transparent 55%),
-            radial-gradient(circle at 55% 50%, rgba(201,243,29,.08), transparent 60%);
+            radial-gradient(circle at 18% 28%, rgba(var(--neon-rgb),.28), transparent 52%),
+            radial-gradient(circle at 82% 74%, rgba(var(--violet-rgb),.22), transparent 55%),
+            radial-gradient(circle at 55% 50%, rgba(232,121,249,.12), transparent 60%);
           filter: blur(50px);
           animation: heroDrift 26s ease-in-out infinite alternate;
           pointer-events: none;
@@ -439,7 +442,10 @@ export default function Portfolio() {
           font-size: 12px; letter-spacing: 2.5px; opacity: .55; margin-bottom: 16px;
         }
         .hero h1 { font-size: clamp(40px, 6vw, 72px); }
-        .hero h1 .hl { color: var(--lime); }
+        .hero h1 .hl {
+          color: var(--lime);
+          text-shadow: 0 0 18px rgba(var(--neon-rgb),.55), 0 0 40px rgba(var(--neon-rgb),.25);
+        }
         .hero .lead {
           font-size: 15.5px; line-height: 1.75; opacity: .75;
           max-width: 460px; margin-top: 22px;
@@ -453,9 +459,13 @@ export default function Portfolio() {
           transition: transform .15s ease, background .15s, color .15s;
         }
         .btn.fill {
-          background: var(--lime); color: var(--ink); border-color: var(--ink);
+          background: var(--lime); color: #fff; border-color: var(--lime);
+          box-shadow: 0 0 18px rgba(var(--neon-rgb),.35);
         }
-        .btn.fill:hover { transform: translateY(-2px); }
+        .btn.fill:hover {
+          transform: translateY(-2px);
+          box-shadow: 0 0 28px rgba(var(--neon-rgb),.55);
+        }
         .btn.ghost:hover { background: var(--text); color: var(--bg); }
 
         .hero-visual {
@@ -466,33 +476,36 @@ export default function Portfolio() {
         .shape { position: absolute; }
         .shape-circle-lg {
           width: 220px; height: 220px; border-radius: 50%;
-          background: var(--lime); top: 8%; right: 12%; opacity: .95;
+          background: var(--lime); top: 8%; right: 12%; opacity: .9;
+          box-shadow: 0 0 60px rgba(var(--neon-rgb),.45);
         }
         .shape-blob {
           width: 170px; height: 150px; border-radius: 42% 58% 55% 45% / 48% 42% 58% 52%;
-          background: var(--coral); bottom: 12%; left: 8%; opacity: .85;
+          background: var(--coral); bottom: 12%; left: 8%; opacity: .8;
+          box-shadow: 0 0 48px rgba(232,121,249,.35);
         }
         .shape-ring {
           width: 140px; height: 140px; border-radius: 50%;
-          border: 3px solid rgba(201,243,29,.45);
+          border: 3px solid rgba(var(--neon-rgb),.5);
           top: 42%; left: 4%;
+          box-shadow: 0 0 24px rgba(var(--neon-rgb),.25);
         }
         .avatar-wrap {
           position: relative; z-index: 2;
           width: min(280px, 70vw); aspect-ratio: 1;
           border-radius: 18px; overflow: hidden;
-          border: 2px solid var(--ink);
-          box-shadow: 12px 12px 0 var(--lime);
+          border: 2px solid rgba(var(--neon-rgb),.55);
+          box-shadow: 12px 12px 0 var(--lime), 0 0 32px rgba(var(--neon-rgb),.35);
           background: var(--panel);
         }
         .avatar-wrap img { width: 100%; height: 100%; object-fit: cover; display: block; }
         .console-mini {
           position: absolute; bottom: -8px; left: -10px; right: -10px; z-index: 3;
           background: var(--panel); color: var(--cream);
-          border: 1.5px solid rgba(201,243,29,.35);
+          border: 1.5px solid rgba(var(--neon-rgb),.45);
           border-radius: 10px; padding: 10px 12px;
           font-size: 10.5px; max-height: 120px; overflow: hidden;
-          box-shadow: 0 12px 28px rgba(0,0,0,.35);
+          box-shadow: 0 12px 28px rgba(0,0,0,.45), 0 0 20px rgba(var(--neon-rgb),.2);
         }
         .console-line { opacity: .8; margin-bottom: 4px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
         .console-line b { color: var(--lime); font-weight: 700; margin-right: 6px; }
@@ -549,19 +562,24 @@ export default function Portfolio() {
         .about-tags { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 24px; }
         .about-tag {
           font-size: 11px; letter-spacing: .5px; font-weight: 700;
-          border: 1.5px solid var(--text); padding: 7px 14px; border-radius: 20px;
+          border: 1.5px solid rgba(var(--neon-rgb),.55); padding: 7px 14px; border-radius: 20px;
+          box-shadow: 0 0 12px rgba(var(--neon-rgb),.12);
         }
         .about-stats {
           display: grid; grid-template-columns: 1fr 1fr; gap: 2px;
-          background: var(--ink); border-radius: 10px; overflow: hidden;
+          background: rgba(var(--neon-rgb),.35); border-radius: 10px; overflow: hidden;
+          box-shadow: 0 0 28px rgba(var(--neon-rgb),.2);
         }
         .about-stat { background: var(--panel); color: var(--cream); padding: 22px; }
         .about-stat-k { font-size: 11px; opacity: .45; margin-bottom: 10px; }
-        .about-stat-v { font-family: 'Anton', sans-serif; font-size: 32px; color: var(--lime); line-height: 1; }
+        .about-stat-v {
+          font-family: 'Anton', sans-serif; font-size: 32px; color: var(--lime); line-height: 1;
+          text-shadow: 0 0 16px rgba(var(--neon-rgb),.45);
+        }
         .about-stat-label { font-size: 10px; letter-spacing: 1px; opacity: .55; margin-top: 8px; }
 
-        #projects { background: var(--lime); color: var(--ink); border-bottom: none; }
-        #projects .eyebrow-row, #projects .desc { opacity: .7; }
+        #projects { background: var(--lime); color: #fff; border-bottom: none; }
+        #projects .eyebrow-row, #projects .desc { opacity: .85; }
         .proj-grid {
           display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
           gap: 2px; background: var(--ink);
@@ -572,16 +590,18 @@ export default function Portfolio() {
         }
         .proj-item:hover {
           background: var(--ink); color: var(--cream);
-          transform: translateY(-2px); box-shadow: 0 18px 34px rgba(16,16,16,.28); z-index: 2;
+          transform: translateY(-2px);
+          box-shadow: 0 18px 34px rgba(12,6,20,.45), 0 0 28px rgba(var(--neon-rgb),.35);
+          z-index: 2;
         }
         .proj-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; }
         .proj-name { font-family: 'Anton', sans-serif; font-size: 26px; letter-spacing: -0.5px; }
         .proj-tag {
           font-size: 10px; letter-spacing: 1px; font-weight: 700;
-          background: var(--ink); color: var(--lime); padding: 4px 10px; border-radius: 4px;
+          background: var(--ink); color: var(--coral); padding: 4px 10px; border-radius: 4px;
           white-space: nowrap;
         }
-        .proj-item:hover .proj-tag { background: var(--lime); color: var(--ink); }
+        .proj-item:hover .proj-tag { background: var(--lime); color: #fff; }
         .proj-stack { font-size: 12px; opacity: .65; }
         .proj-desc { font-size: 13.5px; line-height: 1.7; opacity: .8; flex: 1; }
         .proj-link {
@@ -594,8 +614,9 @@ export default function Portfolio() {
         .bt-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
         @media (max-width: 780px) { .bt-grid { grid-template-columns: 1fr; } }
         .bt-card {
-          border: 1.5px solid var(--line); padding: 24px; border-radius: 4px;
-          background: rgba(255,255,255,.02);
+          border: 1.5px solid rgba(var(--neon-rgb),.28); padding: 24px; border-radius: 4px;
+          background: rgba(192,38,255,.04);
+          box-shadow: inset 0 0 24px rgba(var(--neon-rgb),.04);
         }
         .bt-card.wide { grid-column: 1 / -1; }
         .bt-card h3 {
@@ -605,14 +626,15 @@ export default function Portfolio() {
         }
         .chip-row { display: flex; flex-wrap: wrap; gap: 8px; }
         .chip {
-          font-size: 12px; padding: 7px 14px; border: 1.5px solid var(--text);
+          font-size: 12px; padding: 7px 14px; border: 1.5px solid rgba(var(--neon-rgb),.45);
           border-radius: 20px; font-weight: 700;
+          box-shadow: 0 0 10px rgba(var(--neon-rgb),.1);
         }
         .bt-card p { font-size: 14px; line-height: 1.75; opacity: .75; }
-        .bt-card strong { color: var(--lime); }
+        .bt-card strong { color: var(--coral); }
 
-        #stack { background: var(--lime); color: var(--ink); border-bottom: none; }
-        #stack .eyebrow-row, #stack .desc { opacity: .7; }
+        #stack { background: var(--lime); color: #fff; border-bottom: none; }
+        #stack .eyebrow-row, #stack .desc { opacity: .85; }
         .stack-grid { display: grid; grid-template-columns: 1.1fr .9fr; gap: 48px; }
         @media (max-width: 900px) { .stack-grid { grid-template-columns: 1fr; } }
         .bar-row { margin-bottom: 18px; }
@@ -620,18 +642,24 @@ export default function Portfolio() {
           display: flex; justify-content: space-between; font-size: 12px; font-weight: 700;
           margin-bottom: 8px; letter-spacing: .3px;
         }
-        .bar-track { height: 8px; background: rgba(16,16,16,.18); overflow: hidden; }
-        .bar-fill { height: 100%; background: var(--ink); }
+        .bar-track { height: 8px; background: rgba(12,6,20,.22); overflow: hidden; }
+        .bar-fill {
+          height: 100%; background: var(--ink);
+          box-shadow: 0 0 10px rgba(12,6,20,.35);
+        }
         .icon-grid {
           display: grid; grid-template-columns: repeat(5, 1fr); gap: 12px;
         }
         @media (max-width: 500px) { .icon-grid { grid-template-columns: repeat(3, 1fr); } }
         .icon-card {
-          background: rgba(16,16,16,.08); padding: 16px 8px;
+          background: rgba(12,6,20,.14); padding: 16px 8px;
           display: flex; flex-direction: column; align-items: center; gap: 8px;
-          transition: transform .12s, background .12s;
+          transition: transform .12s, background .12s, box-shadow .12s;
         }
-        .icon-card:hover { transform: translateY(-3px); background: transparent; }
+        .icon-card:hover {
+          transform: translateY(-3px); background: rgba(12,6,20,.22);
+          box-shadow: 0 0 18px rgba(var(--neon-rgb),.25);
+        }
         .icon-card img { height: 34px; width: auto; }
         .icon-card span { font-size: 10px; font-weight: 700; text-align: center; }
 
@@ -639,6 +667,7 @@ export default function Portfolio() {
         .timeline::before {
           content: ""; position: absolute; left: 5px; top: 6px; bottom: 6px;
           width: 2px; background: var(--lime);
+          box-shadow: 0 0 12px rgba(var(--neon-rgb),.55);
         }
         .tl-item { position: relative; padding-bottom: 36px; }
         .tl-item:last-child { padding-bottom: 0; }
@@ -646,8 +675,9 @@ export default function Portfolio() {
           position: absolute; left: -28px; top: 4px;
           width: 12px; height: 12px; border-radius: 50%;
           background: var(--bg); border: 2px solid var(--lime);
+          box-shadow: 0 0 12px rgba(var(--neon-rgb),.55);
         }
-        .tl-when { font-size: 11.5px; color: var(--lime); letter-spacing: 1px; margin-bottom: 6px; font-weight: 700; }
+        .tl-when { font-size: 11.5px; color: var(--coral); letter-spacing: 1px; margin-bottom: 6px; font-weight: 700; }
         .tl-title { font-size: clamp(22px, 3vw, 30px); margin-bottom: 6px; }
         .tl-where { font-size: 13px; opacity: .6; margin-bottom: 8px; }
         .tl-desc { font-size: 13.5px; line-height: 1.75; opacity: .7; }
@@ -662,10 +692,13 @@ export default function Portfolio() {
         }
         .cert-item span:last-child { opacity: .45; font-size: 11px; white-space: nowrap; }
         .cv-note { margin-top: 28px; font-size: 13px; opacity: .65; }
-        .cv-note a { color: var(--lime); font-weight: 700; }
+        .cv-note a {
+          color: var(--coral); font-weight: 700;
+          text-shadow: 0 0 12px rgba(232,121,249,.35);
+        }
 
-        #contact { background: var(--lime); color: var(--ink); border-bottom: none; }
-        #contact .eyebrow-row, #contact .desc { opacity: .7; }
+        #contact { background: var(--lime); color: #fff; border-bottom: none; }
+        #contact .eyebrow-row, #contact .desc { opacity: .85; }
         .contact-grid { display: grid; grid-template-columns: 1fr 1.1fr; gap: 48px; }
         @media (max-width: 900px) { .contact-grid { grid-template-columns: 1fr; } }
         .contact-links a {
@@ -679,12 +712,20 @@ export default function Portfolio() {
         }
         .field input, .field textarea {
           width: 100%; background: transparent; border: none;
-          border-bottom: 1.5px solid var(--ink); padding: 10px 0;
-          font-family: 'JetBrains Mono', monospace; font-size: 14px; color: var(--ink);
+          border-bottom: 1.5px solid rgba(255,255,255,.55); padding: 10px 0;
+          font-family: 'JetBrains Mono', monospace; font-size: 14px; color: #fff;
         }
-        .field input:focus, .field textarea:focus { outline: none; }
+        .field input:focus, .field textarea:focus { outline: none; border-bottom-color: #fff; }
         .field textarea { resize: vertical; min-height: 90px; }
         .loc { margin-top: 22px; display: flex; align-items: center; gap: 8px; font-size: 13px; opacity: .7; }
+
+        #contact .btn.fill {
+          background: var(--ink); color: var(--coral); border-color: var(--ink);
+          box-shadow: 0 0 18px rgba(12,6,20,.35);
+        }
+        #contact .btn.fill:hover {
+          box-shadow: 0 0 28px rgba(12,6,20,.5);
+        }
 
         footer.site-footer {
           padding: 28px 40px; display: flex; justify-content: space-between;
