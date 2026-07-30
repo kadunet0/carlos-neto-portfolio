@@ -532,7 +532,8 @@ export default function Portfolio() {
         }
         @media (max-width: 900px) { .about-grid { grid-template-columns: 1fr; gap: 36px; } }
         .about-text p {
-          font-size: 15.5px; line-height: 1.85; opacity: .8; margin-bottom: 16px; max-width: 560px;
+          font-size: 15.5px; line-height: inherit; opacity: .8; margin-bottom: 16px; max-width: 560px;
+          text-align: inherit;
         }
         .about-text strong { color: var(--coral); font-weight: 700; opacity: 1; }
         .about-tags { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 24px; }
@@ -777,7 +778,7 @@ export default function Portfolio() {
           </div>
           <h2>Quem está por trás do código.</h2>
           <div className="about-grid">
-            <div className="about-text">
+            <div className="about-text" style={{ textAlign: "justify", lineHeight: "1.6" }}>
               <p>
                 Sou <strong>Carlos</strong>, bacharel em Sistemas de Informação pela UNINASSAU e
                 atualmente em pós-graduação em Cibersegurança na <strong>CESAR School</strong>, com
