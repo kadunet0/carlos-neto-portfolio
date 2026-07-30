@@ -516,6 +516,17 @@ export default function Portfolio() {
           font-size: 14.5px; line-height: 1.8; opacity: .7; max-width: 600px; margin-bottom: 50px;
         }
 
+        #about h2,
+        #about .about-text,
+        #about .about-text p {
+          font-style: normal;
+          transform: none;
+          font-synthesis: none;
+        }
+        #about h2 {
+          letter-spacing: 0.02em;
+          line-height: 1.05;
+        }
         .about-grid {
           display: grid; grid-template-columns: 1.3fr .9fr; gap: 60px; align-items: start;
         }
@@ -763,7 +774,6 @@ export default function Portfolio() {
         <div className="section-inner">
           <div className="eyebrow-row">
             <span>/* um pouco sobre mim */</span>
-            <span>quem está por trás do código</span>
           </div>
           <h2>Quem está por trás do código.</h2>
           <div className="about-grid">
